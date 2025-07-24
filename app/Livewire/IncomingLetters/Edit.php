@@ -5,9 +5,12 @@ namespace App\Livewire\IncomingLetters;
 use App\Livewire\Forms\IncomingLetterForm;
 use App\Models\IncomingLetter;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class Edit extends Component
 {
+    use WithFileUploads;
+
     public IncomingLetterForm $form;
 
     public function mount(IncomingLetter $incomingLetter)

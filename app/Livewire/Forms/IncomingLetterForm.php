@@ -3,11 +3,13 @@
 namespace App\Livewire\Forms;
 
 use App\Models\IncomingLetter;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
 class IncomingLetterForm extends Form
 {
+
     public IncomingLetter $incomingLetter;
     public $letter_number;
     public $subject;
@@ -41,7 +43,7 @@ class IncomingLetterForm extends Form
             'origin' => 'nullable|string|max:255',
             'received_date' => 'nullable|date',
             'letter_date' => 'nullable|date',
-            'file_path' => 'nullable|string|max:255',
+            'file_path' => 'nullable|file|max:10240',
             'status' => 'nullable|string|max:50',
             'created_by_id' => 'nullable|exists:users,id',
             'updated_by_id' => 'nullable|exists:users,id',
@@ -51,10 +53,22 @@ class IncomingLetterForm extends Form
     public function save()
     {
         $validatedData = $this->validate();
+        unset($validatedData['file_path']);
         $validatedData['created_by_id'] = auth()->id();
         $validatedData['updated_by_id'] = auth()->id();
 
-        IncomingLetter::create($validatedData);
+        DB::transaction(function () use ($validatedData) {
+            $data = IncomingLetter::create($validatedData);
+
+            if ($this->file_path) {
+                $data
+                    ->addMedia($this->file_path->getRealPath())
+                    ->usingFileName($this->file_path->getClientOriginalName())
+                    ->toMediaCollection();
+            }
+
+        });
+
     }
 
     public function update()
@@ -62,6 +76,16 @@ class IncomingLetterForm extends Form
         $validatedData = $this->validate();
         $validatedData['updated_by_id'] = auth()->id();
 
-        $this->incomingLetter->update($validatedData);
+        DB::transaction(function () use ($validatedData) {
+            $this->incomingLetter->update($validatedData);
+
+            if ($this->file_path) {
+                $this->incomingLetter
+                    ->addMedia($this->file_path->getRealPath())
+                    ->usingFileName($this->file_path->getClientOriginalName())
+                    ->toMediaCollection();
+            }
+
+        });
     }
 }

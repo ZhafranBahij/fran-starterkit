@@ -16,6 +16,10 @@ use PowerComponents\LivewirePowerGrid\PowerGridComponent;
 final class Table extends PowerGridComponent
 {
     public string $tableName = 'incoming-letter-table-c0bit4-table';
+    
+    public string $sortField = 'id'; 
+
+    public string $sortDirection = 'desc';
 
     public function setUp(): array
     {
@@ -45,6 +49,7 @@ final class Table extends PowerGridComponent
         return PowerGrid::fields()
             ->add('id')
             ->add('created_at_formatted', fn (IncomingLetter $model) => Carbon::parse($model->created_at)->format('d/m/Y H:i:s'))
+            ->add('file', fn (IncomingLetter $model) => Blade::render('<a href="' . $model->getFirstMediaUrl() . '" target="blank">' . 'file' . '</a>') )
             ->add('semicolon');
             // ->add('action', fn (IncomingLetter $model) => Blade::render('<flux:link href="' . route('incoming-letters.edit', $model->id) . '" wire:navigate>Edit</flux:link>'));
     }
@@ -55,6 +60,7 @@ final class Table extends PowerGridComponent
             Column::make('Id', 'id')
                 ->sortable(),
             Column::action('Action'),
+            Column::make('File', 'file'),
             Column::make('Subject', 'subject')
                 ->searchable()
                 ->sortable(),
@@ -87,9 +93,10 @@ final class Table extends PowerGridComponent
     }
 
     #[\Livewire\Attributes\On('delete')]
-    public function delete($rowId): void
+    public function delete(IncomingLetter $incomingLetter): void
     {
-        IncomingLetter::find($rowId)->delete();
+        $incomingLetter->delete();
+
         $this->redirectRoute('incoming-letters.index',  navigate: true);
     }
 
@@ -99,13 +106,13 @@ final class Table extends PowerGridComponent
             Button::add('edit')
                 ->slot('Edit')
                 ->id()
-                ->class('px-4 py-2 text-sm font-medium text-white bg-yellow-300 border border-yellow-300 rounded-lg hover:bg-yellow-400 focus:ring-4 focus:ring-yellow-300 dark:bg-yellow-400 dark:border-yellow-400 dark:hover:bg-yellow-500 dark:focus:ring-yellow-600')
+                ->class('px-4 py-2 text-sm font-medium text-white bg-yellow-500 border border-yellow-500 rounded-lg hover:bg-yellow-600 focus:ring-4 focus:ring-yellow-500 dark:bg-yellow-600 dark:border-yellow-600 dark:hover:bg-yellow-700 dark:focus:ring-yellow-800')
                 ->dispatch('edit', ['rowId' => $row->id]),
             Button::add('delete')
                 ->slot('Delete')
                 ->id()
-                ->class('px-4 py-2 text-sm font-medium text-white bg-red-300 border border-red-300 rounded-lg hover:bg-red-400 focus:ring-4 focus:ring-red-300 dark:bg-red-400 dark:border-red-400 dark:hover:bg-red-500 dark:focus:ring-red-600')
-                ->dispatch('delete', ['rowId' => $row->id]),
+                ->class('px-4 py-2 text-sm font-medium text-white bg-red-500 border border-red-500 rounded-lg hover:bg-red-600 focus:ring-4 focus:ring-red-500 dark:bg-red-600 dark:border-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800')
+                ->dispatch('delete', ['incomingLetter' => $row->id]),
         ];
     }
 

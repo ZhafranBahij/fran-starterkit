@@ -4,9 +4,12 @@ namespace App\Livewire\IncomingLetters;
 
 use App\Livewire\Forms\IncomingLetterForm;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class Create extends Component
 {
+    use WithFileUploads;
+
     public IncomingLetterForm $form;
 
     public function submit()

@@ -1,10 +1,11 @@
-<form action="" wire:submit="submit" class="space-y-6">
+<form action="" wire:submit="submit" class="space-y-6" enctype="multipart/form-data">
     <flux:fieldset>
 
         <flux:legend>{{ $form_type }} Incoming Letter</flux:legend>
     
         <div class="space-y-6">
             <div class="grid grid-cols-2 gap-x-4 gap-y-6">
+                <flux:input wire:model="form.file_path" type="file" label="Letter File"/>
                 <flux:input wire:model="form.letter_number" label="Letter Number" placeholder="12345" class="max-w-sm" />
                 <flux:input wire:model="form.subject" label="Subject" placeholder="Subject of the letter" class="max-w-sm" />
                 <flux:input wire:model="form.origin" label="Origin" placeholder="City, Country" class="max-w-sm" />
