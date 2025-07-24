@@ -9,11 +9,6 @@ class Create extends Component
 {
     public IncomingLetterForm $form;
 
-    public function render()
-    {
-        return view('livewire.incoming-letters.form');
-    }
-
     public function submit()
     {
         $this->form->save();
@@ -21,5 +16,12 @@ class Create extends Component
         session()->flash('message', 'Incoming letter created successfully.');
 
         $this->redirectRoute('incoming-letters.index');
+    }
+
+    public function render()
+    {
+        return view('livewire.incoming-letters.form', [
+            'form_type' => 'Create',
+        ]);
     }
 }

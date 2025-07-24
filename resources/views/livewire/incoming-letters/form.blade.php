@@ -1,7 +1,7 @@
 <form action="" wire:submit="submit" class="space-y-6">
     <flux:fieldset>
 
-        {{-- <flux:legend>{{ $incomingLetter->exists ? 'Edit' : 'Create' }} Incoming Letter</flux:legend> --}}
+        <flux:legend>{{ $form_type }} Incoming Letter</flux:legend>
     
         <div class="space-y-6">
             <div class="grid grid-cols-2 gap-x-4 gap-y-6">

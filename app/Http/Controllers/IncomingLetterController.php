@@ -45,7 +45,7 @@ class IncomingLetterController extends Controller
      */
     public function edit(IncomingLetter $incomingLetter)
     {
-        return view('pages.incoming-letters.form', [
+        return view('pages.incoming-letters.edit', [
             'incomingLetter' => $incomingLetter,
         ]);
     }

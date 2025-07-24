@@ -20,7 +20,8 @@ return new class extends Migration
             $table->date('letter_date')->nullable();
             $table->string('file_path')->nullable();
             $table->string('status')->default('new')->nullable();
-            $table->foreignId('created_by')->constrained('users')->nullable();
+            $table->foreignId('created_by_id')->constrained('users')->nullable();
+            $table->foreignId('updated_by_id')->constrained('users')->nullable();
             $table->timestamps();
         });
     }
