@@ -1,0 +1,123 @@
+<?php
+
+namespace App\Livewire\IncomingLetters;
+
+use App\Models\IncomingLetter;
+use Illuminate\Support\Carbon;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Blade;
+use PowerComponents\LivewirePowerGrid\Button;
+use PowerComponents\LivewirePowerGrid\Column;
+use PowerComponents\LivewirePowerGrid\Facades\Filter;
+use PowerComponents\LivewirePowerGrid\Facades\PowerGrid;
+use PowerComponents\LivewirePowerGrid\PowerGridFields;
+use PowerComponents\LivewirePowerGrid\PowerGridComponent;
+
+final class Table extends PowerGridComponent
+{
+    public string $tableName = 'incoming-letter-table-c0bit4-table';
+
+    public function setUp(): array
+    {
+        $this->showCheckBox();
+
+        return [
+            PowerGrid::header()
+                ->showSearchInput(),
+            PowerGrid::footer()
+                ->showPerPage()
+                ->showRecordCount(),
+        ];
+    }
+
+    public function datasource(): Builder
+    {
+        return IncomingLetter::query();
+    }
+
+    public function relationSearch(): array
+    {
+        return [];
+    }
+
+    public function fields(): PowerGridFields
+    {
+        return PowerGrid::fields()
+            ->add('id')
+            ->add('created_at_formatted', fn (IncomingLetter $model) => Carbon::parse($model->created_at)->format('d/m/Y H:i:s'))
+            ->add('semicolon');
+            // ->add('action', fn (IncomingLetter $model) => Blade::render('<flux:link href="' . route('incoming-letters.edit', $model->id) . '" wire:navigate>Edit</flux:link>'));
+    }
+
+    public function columns(): array
+    {
+        return [
+            Column::make('Id', 'id')
+                ->sortable(),
+            Column::action('Action'),
+            Column::make('Subject', 'subject')
+                ->searchable()
+                ->sortable(),
+            Column::make('Origin', 'origin')
+                ->searchable()
+                ->sortable(),
+            Column::make('Letter Number', 'letter_number')
+                ->searchable()
+                ->sortable(),
+            Column::make('Received Date', 'received_date')
+                ->sortable(),
+            Column::make('Letter Date', 'letter_date')
+                ->sortable(),
+            Column::make('Created at', 'created_at_formatted', 'created_at')
+                ->sortable(),
+        ];
+    }
+
+    // public function filters(): array
+    // {
+    //     return [
+    //         Filter::datetimepicker('created_at'),
+    //     ];
+    // }
+
+    #[\Livewire\Attributes\On('edit')]
+    public function edit($rowId): void
+    {
+        $this->redirectRoute('incoming-letters.edit', $rowId, navigate: true);
+    }
+
+    #[\Livewire\Attributes\On('delete')]
+    public function delete($rowId): void
+    {
+        IncomingLetter::find($rowId)->delete();
+        $this->redirectRoute('incoming-letters.index',  navigate: true);
+    }
+
+    public function actions(IncomingLetter $row): array
+    {
+        return [
+            Button::add('edit')
+                ->slot('Edit')
+                ->id()
+                ->class('px-4 py-2 text-sm font-medium text-white bg-yellow-300 border border-yellow-300 rounded-lg hover:bg-yellow-400 focus:ring-4 focus:ring-yellow-300 dark:bg-yellow-400 dark:border-yellow-400 dark:hover:bg-yellow-500 dark:focus:ring-yellow-600')
+                ->dispatch('edit', ['rowId' => $row->id]),
+            Button::add('delete')
+                ->slot('Delete')
+                ->id()
+                ->class('px-4 py-2 text-sm font-medium text-white bg-red-300 border border-red-300 rounded-lg hover:bg-red-400 focus:ring-4 focus:ring-red-300 dark:bg-red-400 dark:border-red-400 dark:hover:bg-red-500 dark:focus:ring-red-600')
+                ->dispatch('delete', ['rowId' => $row->id]),
+        ];
+    }
+
+    /*
+    public function actionRules($row): array
+    {
+       return [
+            // Hide button edit for ID 1
+            Rule::button('edit')
+                ->when(fn($row) => $row->id === 1)
+                ->hide(),
+        ];
+    }
+    */
+}
