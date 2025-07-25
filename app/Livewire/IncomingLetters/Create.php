@@ -5,10 +5,12 @@ namespace App\Livewire\IncomingLetters;
 use App\Livewire\Forms\IncomingLetterForm;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Spatie\LivewireFilepond\WithFilePond;
 
 class Create extends Component
 {
     use WithFileUploads;
+    use WithFilePond;
 
     public IncomingLetterForm $form;
 

@@ -29,7 +29,7 @@ class IncomingLetterForm extends Form
         $this->origin = $incomingLetter->origin;
         $this->received_date = $incomingLetter->received_date;
         $this->letter_date = $incomingLetter->letter_date;
-        $this->file_path = $incomingLetter->file_path;
+        $this->file_path = $incomingLetter->getFirstMediaUrl();
         $this->status = $incomingLetter->status;
         $this->created_by_id = $incomingLetter->created_by_id;
         $this->updated_by_id = $incomingLetter->updated_by_id;
@@ -80,6 +80,7 @@ class IncomingLetterForm extends Form
             $this->incomingLetter->update($validatedData);
 
             if ($this->file_path) {
+                $this->incomingLetter->clearMediaCollection();
                 $this->incomingLetter
                     ->addMedia($this->file_path->getRealPath())
                     ->usingFileName($this->file_path->getClientOriginalName())

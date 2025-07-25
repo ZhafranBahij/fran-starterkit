@@ -6,10 +6,12 @@ use App\Livewire\Forms\IncomingLetterForm;
 use App\Models\IncomingLetter;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Spatie\LivewireFilepond\WithFilePond;
 
 class Edit extends Component
 {
     use WithFileUploads;
+    use WithFilePond;
 
     public IncomingLetterForm $form;
 

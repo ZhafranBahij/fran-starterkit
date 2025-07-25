@@ -129,5 +129,6 @@
         {{ $slot }}
 
         @fluxScripts
+        @filepondScripts
     </body>
 </html>
