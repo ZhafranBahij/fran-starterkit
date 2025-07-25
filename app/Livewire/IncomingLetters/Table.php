@@ -12,6 +12,7 @@ use PowerComponents\LivewirePowerGrid\Facades\Filter;
 use PowerComponents\LivewirePowerGrid\Facades\PowerGrid;
 use PowerComponents\LivewirePowerGrid\PowerGridFields;
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
+use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
 
 final class Table extends PowerGridComponent
 {
@@ -24,6 +25,12 @@ final class Table extends PowerGridComponent
     public function setUp(): array
     {
         $this->showCheckBox();
+
+        if (session()->has('message')) {
+            LivewireAlert::title(session('message'))
+                ->success()
+                ->show();
+        }
 
         return [
             PowerGrid::header()
@@ -95,7 +102,20 @@ final class Table extends PowerGridComponent
     #[\Livewire\Attributes\On('delete')]
     public function delete(IncomingLetter $incomingLetter): void
     {
+
+        LivewireAlert::title('Are you sure you want to delete this incoming letter?')
+            ->withConfirmButton('Yes, Delete')
+            ->withCancelButton('No, Cancel')
+            ->onConfirm('deleteData', ['incomingLetter' => $incomingLetter->id])
+            ->show();
+
+    }
+
+    public function deleteData(IncomingLetter $incomingLetter)
+    {
         $incomingLetter->delete();
+
+        session()->flash('message', 'Incoming letter deleted successfully.');
 
         $this->redirectRoute('incoming-letters.index',  navigate: true);
     }

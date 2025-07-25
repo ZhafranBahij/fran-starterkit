@@ -22,7 +22,7 @@ class IncomingLetterFactory extends Factory
             'origin' => fake()->company(),
             'received_date' => fake()->date(),
             'letter_date' => fake()->date(),
-            'file_path' => 'files/incoming/' . fake()->uuid() . '.pdf',
+            'file' => 'files/incoming/' . fake()->uuid() . '.pdf',
             'status' => fake()->randomElement(['baru', 'didisposisi', 'selesai']),
             'created_by_id' => \App\Models\User::inRandomOrder()->first()->id,
             'updated_by_id' => \App\Models\User::inRandomOrder()->first()->id,
