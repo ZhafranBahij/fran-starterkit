@@ -22,8 +22,9 @@ return [
     'icon_resources' => [
         'paths' => [
             // 'default' => 'resources/views/components/icons',
-            // 'outline' => 'vendor/wireui/wireui/resources/views/components/icons/outline',
-            // 'solid'   => 'vendor/wireui/wireui/resources/views/components/icons/solid',
+            // 'default'   => 'vendor/wireui/heroicons/src/views/components/default',
+            'outline'   => 'vendor/wireui/heroicons/src/views/components/outline',
+            'solid'   => 'vendor/wireui/heroicons/src/views/components/solid',
         ],
 
         'allowed' => [
@@ -31,7 +32,7 @@ return [
             'trash',
         ],
 
-        'attributes' => ['class' => 'w-5 text-red-600'],
+        // 'attributes' => ['class' => 'w-5 text-red-600'],
     ],
 
     /*

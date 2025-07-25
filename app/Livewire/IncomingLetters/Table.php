@@ -18,6 +18,8 @@ final class Table extends PowerGridComponent
 {
     public string $tableName = 'incoming-letter-table-c0bit4-table';
     
+    public bool $deferLoading = true;
+
     public string $sortField = 'id'; 
 
     public string $sortDirection = 'desc';
@@ -124,14 +126,22 @@ final class Table extends PowerGridComponent
     {
         return [
             Button::add('edit')
-                ->slot('Edit')
+                ->icon('outline-pencil')
+                // ->slot('Edit')
                 ->id()
-                ->class('px-4 py-2 text-sm font-medium text-white bg-yellow-500 border border-yellow-500 rounded-lg hover:bg-yellow-600 focus:ring-4 focus:ring-yellow-500 dark:bg-yellow-600 dark:border-yellow-600 dark:hover:bg-yellow-700 dark:focus:ring-yellow-800')
-                ->dispatch('edit', ['rowId' => $row->id]),
+                ->class('text-sm text-yellow-400 hover:text-yellow-500 dark:text-yellow-400 dark:hover:text-yellow-300')
+                // ->class('px-4 py-2 text-sm font-medium text-white bg-yellow-500 border border-yellow-500 rounded-lg hover:bg-yellow-600 focus:ring-4 focus:ring-yellow-500 dark:bg-yellow-600 dark:border-yellow-600 dark:hover:bg-yellow-700 dark:focus:ring-yellow-800')
+                // ->dispatch('edit', ['rowId' => $row->id])
+                ->route('incoming-letters.edit',['incoming_letter' => $row->id])
+                ->navigate(),
+
             Button::add('delete')
-                ->slot('Delete')
+                ->icon('outline-trash')
+                ->tag()
+                // ->slot('Delete')
                 ->id()
-                ->class('px-4 py-2 text-sm font-medium text-white bg-red-500 border border-red-500 rounded-lg hover:bg-red-600 focus:ring-4 focus:ring-red-500 dark:bg-red-600 dark:border-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800')
+                ->class('text-sm text-red-400 hover:text-red-500 dark:text-red-400 dark:hover:text-red-300')
+                // ->class('px-4 py-2 text-sm font-medium text-white bg-red-500 border border-red-500 rounded-lg hover:bg-red-600 focus:ring-4 focus:ring-red-500 dark:bg-red-600 dark:border-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800')
                 ->dispatch('delete', ['incomingLetter' => $row->id]),
         ];
     }
