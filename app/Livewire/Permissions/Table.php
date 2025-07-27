@@ -5,6 +5,7 @@ namespace App\Livewire\Permissions;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Gate;
 use PowerComponents\LivewirePowerGrid\Button;
 use PowerComponents\LivewirePowerGrid\Column;
 use PowerComponents\LivewirePowerGrid\Facades\Filter;
@@ -100,6 +101,8 @@ final class Table extends PowerGridComponent
 
     public function deleteData(Permission $Permission)
     {
+        Gate::authorize('delete', $Permission);
+
         $Permission->delete();
 
         session()->flash('message', 'Permission deleted successfully.');

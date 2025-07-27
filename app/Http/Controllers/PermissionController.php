@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Spatie\Permission\Models\Permission;
 
 class PermissionController extends Controller
@@ -12,6 +13,7 @@ class PermissionController extends Controller
      */
     public function index()
     {
+        Gate::authorize('viewAny', Permission::class);
         return view('pages.permissions.index');
     }
 
@@ -20,6 +22,7 @@ class PermissionController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', Permission::class);
         return view('pages.permissions.create');
     }
 
@@ -44,7 +47,7 @@ class PermissionController extends Controller
      */
     public function edit(Permission $permission)
     {
-        // dd($permission);
+        Gate::authorize('update', Permission::class);
         return view('pages.permissions.edit', [
             'permission' => $permission,
         ]);

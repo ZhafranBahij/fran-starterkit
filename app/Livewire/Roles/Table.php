@@ -5,6 +5,7 @@ namespace App\Livewire\Roles;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Gate;
 use PowerComponents\LivewirePowerGrid\Button;
 use PowerComponents\LivewirePowerGrid\Column;
 use PowerComponents\LivewirePowerGrid\Facades\Filter;
@@ -57,7 +58,7 @@ final class Table extends PowerGridComponent
     {
         return PowerGrid::fields()
             ->add('id')
-            // ->add('permissions', fn (Role $model) =>dd($model))
+            ->add('permissions', fn (Role $model) => $model->permissions->pluck('name')->implode(', '))
             ->add('semicolon');
             // ->add('action', fn (Role $model) => Blade::render('<flux:link href="' . route('incoming-letters.edit', $model->id) . '" wire:navigate>Edit</flux:link>'));
     }
@@ -71,6 +72,7 @@ final class Table extends PowerGridComponent
             Column::make('Name', 'name')
                 ->searchable()
                 ->sortable(),
+            Column::make('Permissions', 'permissions'),
             // Column::make('Permission', 'permission')
             //     ->searchable()
             //     ->sortable(),
@@ -104,6 +106,8 @@ final class Table extends PowerGridComponent
 
     public function deleteData(Role $role)
     {
+        Gate::authorize('delete', $role);
+
         $role->delete();
 
         session()->flash('message', 'Role deleted successfully.');

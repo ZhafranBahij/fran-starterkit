@@ -19,7 +19,7 @@
         
 
         <div class="flex items-center justify-center mt-4 gap-x-4">
-            <flux:link href="{{ route('roles.index') }}" wire:navigate>Back</flux:link>
+            <flux:link href="{{ route('users.index') }}" wire:navigate>Back</flux:link>
             <flux:button type="submit" class="bg-blue-500 text-white hover:bg-blue-600">Submit</flux:button>
         </div>
 

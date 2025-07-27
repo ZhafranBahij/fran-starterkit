@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Gate;
 use PowerComponents\LivewirePowerGrid\Button;
 use PowerComponents\LivewirePowerGrid\Column;
 use PowerComponents\LivewirePowerGrid\Facades\Filter;
@@ -13,6 +14,7 @@ use PowerComponents\LivewirePowerGrid\Facades\PowerGrid;
 use PowerComponents\LivewirePowerGrid\PowerGridFields;
 use PowerComponents\LivewirePowerGrid\PowerGridComponent;
 use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
+use Spatie\Permission\Models\Role;
 
 final class Table extends PowerGridComponent
 {
@@ -57,7 +59,9 @@ final class Table extends PowerGridComponent
     {
         return PowerGrid::fields()
             ->add('id')
-            // ->add('permissions', fn (User $model) =>dd($model))
+            ->add('roles', function (User $model) {
+                return $model->roles->pluck('name')->implode(', ');
+            })
             ->add('semicolon');
             // ->add('action', fn (User $model) => Blade::render('<flux:link href="' . route('incoming-letters.edit', $model->id) . '" wire:navigate>Edit</flux:link>'));
     }
@@ -68,6 +72,9 @@ final class Table extends PowerGridComponent
             Column::make('Id', 'id')
                 ->sortable(),
             Column::action('Action'),
+            Column::make('Roles', 'roles')
+                ->searchable()
+                ->sortable(),
             Column::make('Name', 'name')
                 ->searchable()
                 ->sortable(),
@@ -96,6 +103,8 @@ final class Table extends PowerGridComponent
     #[\Livewire\Attributes\On('delete')]
     public function delete(User $user): void
     {
+
+        Gate::authorize('delete', $user);
 
         LivewireAlert::title('Are you sure you want to delete this user?')
             ->withConfirmButton('Yes, Delete')

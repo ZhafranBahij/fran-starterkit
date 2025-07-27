@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class UserController extends Controller
 {
@@ -12,6 +13,7 @@ class UserController extends Controller
      */
     public function index()
     {
+        Gate::authorize('view', User::class);
         return view('pages.users.index');
     }
 
@@ -20,6 +22,7 @@ class UserController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', User::class);
         return view('pages.users.create');
     }
 
@@ -44,6 +47,7 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
+        Gate::authorize('update', $user);
         return view('pages.users.edit', [
             'user' => $user,
         ]);

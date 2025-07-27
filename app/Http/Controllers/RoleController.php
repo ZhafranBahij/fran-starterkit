@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Spatie\Permission\Models\Role;
 
 class RoleController extends Controller
@@ -12,6 +13,7 @@ class RoleController extends Controller
      */
     public function index()
     {
+        Gate::authorize('view', Role::class);
         return view('pages.roles.index');
     }
 
@@ -20,6 +22,7 @@ class RoleController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', Role::class);
         return view('pages.roles.create');
     }
 
@@ -44,6 +47,7 @@ class RoleController extends Controller
      */
     public function edit(Role $role)
     {
+        Gate::authorize('update', Role::class);
         return view('pages.roles.edit', [
             'role' => $role,
         ]);
