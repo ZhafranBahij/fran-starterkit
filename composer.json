@@ -17,6 +17,7 @@
         "livewire/volt": "^1.7.0",
         "power-components/livewire-powergrid": "^6.4",
         "spatie/laravel-medialibrary": "^11.13",
+        "spatie/laravel-permission": "^6.21",
         "spatie/livewire-filepond": "^1.5",
         "wireui/wireui": "^2.4"
     },
