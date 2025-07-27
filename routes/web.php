@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\IncomingLetterController;
 use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\RoleController;
 use App\Livewire\Settings\Appearance;
 use App\Livewire\Settings\Password;
 use App\Livewire\Settings\Profile;
@@ -24,6 +25,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::resource('incoming-letters', IncomingLetterController::class)->names('incoming-letters');
     Route::resource('permissions', PermissionController::class)->names('permissions');
+    Route::resource('roles', RoleController::class)->names('roles');
 });
 
 require __DIR__.'/auth.php';
