@@ -13,7 +13,10 @@ class PermissionController extends Controller
      */
     public function index()
     {
-        Gate::authorize('viewAny', Permission::class);
+        if (auth()->user()->cannot('view permissions')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('pages.permissions.index');
     }
 
@@ -22,7 +25,10 @@ class PermissionController extends Controller
      */
     public function create()
     {
-        Gate::authorize('create', Permission::class);
+        if (auth()->user()->cannot('create permissions')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('pages.permissions.create');
     }
 
@@ -47,7 +53,10 @@ class PermissionController extends Controller
      */
     public function edit(Permission $permission)
     {
-        Gate::authorize('update', Permission::class);
+        if (auth()->user()->cannot('edit permissions')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('pages.permissions.edit', [
             'permission' => $permission,
         ]);

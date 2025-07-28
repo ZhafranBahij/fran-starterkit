@@ -101,7 +101,9 @@ final class Table extends PowerGridComponent
 
     public function deleteData(Permission $Permission)
     {
-        Gate::authorize('delete', $Permission);
+        if (auth()->user()->cannot('delete permissions')) {
+            abort(403, 'Unauthorized action.');
+        }
 
         $Permission->delete();
 

@@ -13,7 +13,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        Gate::authorize('view', User::class);
+        auth()->user()->can('view users') ? : abort(403, 'Unauthorized action.');
         return view('pages.users.index');
     }
 
@@ -22,7 +22,7 @@ class UserController extends Controller
      */
     public function create()
     {
-        Gate::authorize('create', User::class);
+        auth()->user()->can('create users') ? : abort(403, 'Unauthorized action.');
         return view('pages.users.create');
     }
 
@@ -47,7 +47,7 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
-        Gate::authorize('update', $user);
+        auth()->user()->can('edit users') ? : abort(403, 'Unauthorized action.');
         return view('pages.users.edit', [
             'user' => $user,
         ]);

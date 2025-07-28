@@ -13,7 +13,7 @@ class RoleController extends Controller
      */
     public function index()
     {
-        Gate::authorize('view', Role::class);
+        auth()->user()->can('view roles') ? : abort(403, 'Unauthorized action.');
         return view('pages.roles.index');
     }
 
@@ -22,7 +22,7 @@ class RoleController extends Controller
      */
     public function create()
     {
-        Gate::authorize('create', Role::class);
+        auth()->user()->can('create roles') ? : abort(403, 'Unauthorized action.');
         return view('pages.roles.create');
     }
 
@@ -47,7 +47,7 @@ class RoleController extends Controller
      */
     public function edit(Role $role)
     {
-        Gate::authorize('update', Role::class);
+        auth()->user()->can('edit roles') ? : abort(403, 'Unauthorized action.');
         return view('pages.roles.edit', [
             'role' => $role,
         ]);
