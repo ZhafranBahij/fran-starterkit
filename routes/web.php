@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\IncomingLetterController;
+use App\Http\Controllers\OutgoingLetterController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
@@ -24,10 +25,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('settings/password', Password::class)->name('settings.password');
     Route::get('settings/appearance', Appearance::class)->name('settings.appearance');
 
-    Route::resource('incoming-letters', IncomingLetterController::class)->names('incoming-letters');
     Route::resource('permissions', PermissionController::class)->names('permissions');
     Route::resource('roles', RoleController::class)->names('roles');
     Route::resource('users', UserController::class)->names('users');
+
+    Route::resource('incoming-letters', IncomingLetterController::class)->names('incoming-letters');
+    Route::resource('outgoing-letters', OutgoingLetterController::class)->names('outgoing-letters');
 });
 
 require __DIR__.'/auth.php';

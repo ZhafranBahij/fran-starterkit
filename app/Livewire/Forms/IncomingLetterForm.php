@@ -43,7 +43,7 @@ class IncomingLetterForm extends Form
             'origin' => 'nullable|string|max:255',
             'received_date' => 'nullable|date',
             'letter_date' => 'nullable|date',
-            'file' => 'required|file|max:10240',
+            'file' => 'nullable|file|max:10240',
             'status' => 'nullable|string|max:50',
             'created_by_id' => 'nullable|exists:users,id',
             'updated_by_id' => 'nullable|exists:users,id',
@@ -75,6 +75,11 @@ class IncomingLetterForm extends Form
 
     public function update()
     {
+        // If the file is not changed
+        if ($this->file == $this->incomingLetter->getFirstMediaUrl()) {
+            $this->file = null;
+        }
+
         $validatedData = $this->validate();
         unset($validatedData['file']);
 

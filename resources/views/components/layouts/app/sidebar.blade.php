@@ -14,10 +14,11 @@
             <flux:navlist variant="outline">
                 <flux:navlist.group :heading="__('Platform')" class="grid">
                     <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
-                    <flux:navlist.item icon="home" :href="route('incoming-letters.index')" :current="request()->routeIs('incoming-letters.*')" wire:navigate>{{ __('Incoming Letter') }}</flux:navlist.item>
                     <flux:navlist.item icon="home" :href="route('permissions.index')" :current="request()->routeIs('permissions.*')" wire:navigate>{{ __('Permission') }}</flux:navlist.item>
                     <flux:navlist.item icon="home" :href="route('roles.index')" :current="request()->routeIs('roles.*')" wire:navigate>{{ __('Role') }}</flux:navlist.item>
                     <flux:navlist.item icon="home" :href="route('users.index')" :current="request()->routeIs('users.*')" wire:navigate>{{ __('User') }}</flux:navlist.item>
+                    <flux:navlist.item icon="home" :href="route('incoming-letters.index')" :current="request()->routeIs('incoming-letters.*')" wire:navigate>{{ __('Incoming Letter') }}</flux:navlist.item>
+                    <flux:navlist.item icon="home" :href="route('outgoing-letters.index')" :current="request()->routeIs('outgoing-letters.*')" wire:navigate>{{ __('Outgoing Letter') }}</flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
 

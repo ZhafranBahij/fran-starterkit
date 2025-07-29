@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('letter_number')->nullable();
             $table->string('subject')->nullable();
+            $table->string('summary')->nullable();
             $table->string('origin')->nullable();
             $table->date('received_date')->nullable();
             $table->date('letter_date')->nullable();

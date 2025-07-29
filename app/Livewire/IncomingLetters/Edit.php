@@ -26,7 +26,7 @@ class Edit extends Component
 
         session()->flash('message', 'Incoming letter updated successfully.');
 
-        $this->redirectRoute('incoming-letters.index');
+        $this->redirectRoute('incoming-letters.index', navigate: true);
     }
 
     public function render()

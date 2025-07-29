@@ -132,7 +132,7 @@ final class Table extends PowerGridComponent
                 ->class('text-sm text-yellow-400 hover:text-yellow-500 dark:text-yellow-400 dark:hover:text-yellow-300')
                 // ->class('px-4 py-2 text-sm font-medium text-white bg-yellow-500 border border-yellow-500 rounded-lg hover:bg-yellow-600 focus:ring-4 focus:ring-yellow-500 dark:bg-yellow-600 dark:border-yellow-600 dark:hover:bg-yellow-700 dark:focus:ring-yellow-800')
                 // ->dispatch('edit', ['rowId' => $row->id])
-                ->route('incoming-letters.edit',['incoming_letter' => $row->id])
+                ->route('incoming-letters.edit', ['incoming_letter' => $row->id])
                 ->navigate(),
 
             Button::add('delete')
