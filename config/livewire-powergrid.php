@@ -30,6 +30,7 @@ return [
         'allowed' => [
             'pencil',
             'trash',
+            'sparkles',
         ],
 
         // 'attributes' => ['class' => 'w-5 text-red-600'],
@@ -162,7 +163,7 @@ return [
 
     'auto_discover_models_paths' => [
         // app_path('Models'),
-            base_path('Domain'),
+        base_path('Domain'),
 
     ],
 ];

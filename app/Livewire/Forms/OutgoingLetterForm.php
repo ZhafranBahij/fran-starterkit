@@ -9,7 +9,6 @@ use Livewire\Form;
 
 class OutgoingLetterForm extends Form
 {
-
     public OutgoingLetter $outgoingLetter;
     public $letter_number;
     public $subject;
@@ -18,6 +17,13 @@ class OutgoingLetterForm extends Form
     public $letter_date;
     public $file;
     public $status = 'new';
+    public $company_name;
+    public $company_address;
+    public $sender_name;
+    public $sender_position;
+    public $destination;
+    public $classification;
+    public $comment;
     public $created_by_id;
     public $updated_by_id;
 
@@ -31,6 +37,13 @@ class OutgoingLetterForm extends Form
         $this->letter_date = $outgoingLetter->letter_date;
         $this->file = $outgoingLetter->getFirstMediaUrl();
         $this->status = $outgoingLetter->status;
+        $this->company_name = $outgoingLetter->company_name;
+        $this->company_address = $outgoingLetter->company_address;
+        $this->sender_name = $outgoingLetter->sender_name;
+        $this->sender_position = $outgoingLetter->sender_position;
+        $this->destination = $outgoingLetter->destination;
+        $this->classification = $outgoingLetter->classification;
+        $this->comment = $outgoingLetter->comment;
         $this->created_by_id = $outgoingLetter->created_by_id;
         $this->updated_by_id = $outgoingLetter->updated_by_id;
     }
@@ -45,6 +58,13 @@ class OutgoingLetterForm extends Form
             'letter_date' => 'nullable|date',
             'file' => 'nullable|file|max:10240',
             'status' => 'nullable|string|max:50',
+            'company_name' => 'nullable|string|max:255',
+            'company_address' => 'nullable|string|max:255',
+            'sender_name' => 'nullable|string|max:255',
+            'sender_position' => 'nullable|string|max:255',
+            'destination' => 'nullable|string|max:255',
+            'classification' => 'nullable|string|max:255',
+            'comment' => 'nullable|string|max:255',
             'created_by_id' => 'nullable|exists:users,id',
             'updated_by_id' => 'nullable|exists:users,id',
         ];
@@ -66,11 +86,9 @@ class OutgoingLetterForm extends Form
                     ->usingFileName($this->file->getClientOriginalName())
                     ->toMediaCollection();
             }
-
         });
 
-        session()->flash('message', 'Outgoing created successfully.');
-
+        session()->flash('message', 'Incoming letter created successfully.');
     }
 
     public function update()
@@ -80,7 +98,6 @@ class OutgoingLetterForm extends Form
             $this->file = null;
         }
 
-        // Validate the data
         $validatedData = $this->validate();
         unset($validatedData['file']);
 
@@ -96,9 +113,8 @@ class OutgoingLetterForm extends Form
                     ->usingFileName($this->file->getClientOriginalName())
                     ->toMediaCollection();
             }
-
         });
 
-        session()->flash('message', 'Outgoing updated successfully.');
+        session()->flash('message', 'Incoming letter updated successfully.');
     }
 }

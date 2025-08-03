@@ -18,6 +18,13 @@ class IncomingLetterForm extends Form
     public $letter_date;
     public $file;
     public $status = 'new';
+    public $company_name;
+    public $company_address;
+    public $sender_name;
+    public $sender_position;
+    public $destination;
+    public $classification;
+    public $comment;
     public $created_by_id;
     public $updated_by_id;
 
@@ -31,6 +38,13 @@ class IncomingLetterForm extends Form
         $this->letter_date = $incomingLetter->letter_date;
         $this->file = $incomingLetter->getFirstMediaUrl();
         $this->status = $incomingLetter->status;
+        $this->company_name = $incomingLetter->company_name;
+        $this->company_address = $incomingLetter->company_address;
+        $this->sender_name = $incomingLetter->sender_name;
+        $this->sender_position = $incomingLetter->sender_position;
+        $this->destination = $incomingLetter->destination;
+        $this->classification = $incomingLetter->classification;
+        $this->comment = $incomingLetter->comment;
         $this->created_by_id = $incomingLetter->created_by_id;
         $this->updated_by_id = $incomingLetter->updated_by_id;
     }
@@ -45,6 +59,13 @@ class IncomingLetterForm extends Form
             'letter_date' => 'nullable|date',
             'file' => 'nullable|file|max:10240',
             'status' => 'nullable|string|max:50',
+            'company_name' => 'nullable|string|max:255',
+            'company_address' => 'nullable|string|max:255',
+            'sender_name' => 'nullable|string|max:255',
+            'sender_position' => 'nullable|string|max:255',
+            'destination' => 'nullable|string|max:255',
+            'classification' => 'nullable|string|max:255',
+            'comment' => 'nullable|string|max:255',
             'created_by_id' => 'nullable|exists:users,id',
             'updated_by_id' => 'nullable|exists:users,id',
         ];
@@ -66,11 +87,9 @@ class IncomingLetterForm extends Form
                     ->usingFileName($this->file->getClientOriginalName())
                     ->toMediaCollection();
             }
-
         });
 
         session()->flash('message', 'Incoming letter created successfully.');
-
     }
 
     public function update()
@@ -95,7 +114,6 @@ class IncomingLetterForm extends Form
                     ->usingFileName($this->file->getClientOriginalName())
                     ->toMediaCollection();
             }
-
         });
 
         session()->flash('message', 'Incoming letter updated successfully.');

@@ -2,7 +2,9 @@
 
 namespace App\Livewire\IncomingLetters;
 
+use App\Events\SummaryAi;
 use App\Models\IncomingLetter;
+use App\Services\SummaryAiService;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Blade;
@@ -17,10 +19,10 @@ use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
 final class Table extends PowerGridComponent
 {
     public string $tableName = 'incoming-letter-table-c0bit4-table';
-    
+
     public bool $deferLoading = true;
 
-    public string $sortField = 'id'; 
+    public string $sortField = 'id';
 
     public string $sortDirection = 'desc';
 
@@ -57,10 +59,10 @@ final class Table extends PowerGridComponent
     {
         return PowerGrid::fields()
             ->add('id')
-            ->add('created_at_formatted', fn (IncomingLetter $model) => Carbon::parse($model->created_at)->format('d/m/Y H:i:s'))
-            ->add('file', fn (IncomingLetter $model) => Blade::render('<a href="' . $model->getFirstMediaUrl() . '" target="blank">' . 'file' . '</a>') )
+            ->add('created_at_formatted', fn(IncomingLetter $model) => Carbon::parse($model->created_at)->format('d/m/Y H:i:s'))
+            ->add('file', fn(IncomingLetter $model) => Blade::render('<a href="' . $model->getFirstMediaUrl() . '" target="blank">' . 'file' . '</a>'))
             ->add('semicolon');
-            // ->add('action', fn (IncomingLetter $model) => Blade::render('<flux:link href="' . route('incoming-letters.edit', $model->id) . '" wire:navigate>Edit</flux:link>'));
+        // ->add('action', fn (IncomingLetter $model) => Blade::render('<flux:link href="' . route('incoming-letters.edit', $model->id) . '" wire:navigate>Edit</flux:link>'));
     }
 
     public function columns(): array
@@ -110,7 +112,6 @@ final class Table extends PowerGridComponent
             ->withCancelButton('No, Cancel')
             ->onConfirm('deleteData', ['incomingLetter' => $incomingLetter->id])
             ->show();
-
     }
 
     public function deleteData(IncomingLetter $incomingLetter)
@@ -118,6 +119,21 @@ final class Table extends PowerGridComponent
         $incomingLetter->delete();
 
         session()->flash('message', 'Incoming letter deleted successfully.');
+
+        $this->redirectRoute('incoming-letters.index',  navigate: true);
+    }
+
+    #[\Livewire\Attributes\On('summary')]
+    public function summary(IncomingLetter $incomingLetter, SummaryAi $summary_ai): void
+    {
+        $data_summary = $summary_ai->handle($incomingLetter);
+
+        $incomingLetter->update([
+            ...$data_summary,
+            "updated_by_id" => auth()->id(),
+        ]);
+
+        session()->flash('message', 'Summary generated successfully.');
 
         $this->redirectRoute('incoming-letters.index',  navigate: true);
     }
@@ -143,6 +159,17 @@ final class Table extends PowerGridComponent
                 ->class('text-sm text-red-400 hover:text-red-500 dark:text-red-400 dark:hover:text-red-300')
                 // ->class('px-4 py-2 text-sm font-medium text-white bg-red-500 border border-red-500 rounded-lg hover:bg-red-600 focus:ring-4 focus:ring-red-500 dark:bg-red-600 dark:border-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800')
                 ->dispatch('delete', ['incomingLetter' => $row->id]),
+
+            Button::add('summary')
+                ->icon('outline-sparkles')
+                ->tag()
+                // ->slot('Summary')
+                ->id()
+                ->class('text-sm text-green-400 hover:text-green-500 dark:text-green-400 dark:hover:text-green-300')
+                ->dispatch('summary', ['incomingLetter' => $row->id]),
+
+            // Button::add('create-dish')
+            //     ->slot("&#9889; Edit"),
         ];
     }
 
