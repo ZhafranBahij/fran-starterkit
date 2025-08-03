@@ -19,7 +19,7 @@ use Spatie\Permission\Models\Role;
 final class Table extends PowerGridComponent
 {
     public string $tableName = 'incoming-letter-table-c0bit4-table';
-    
+
     public bool $deferLoading = true;
 
     public string $sortField = 'id';
@@ -28,7 +28,7 @@ final class Table extends PowerGridComponent
 
     public function setUp(): array
     {
-        $this->showCheckBox();
+        // $this->showCheckBox();
 
         if (session()->has('message')) {
             LivewireAlert::title(session('message'))
@@ -63,7 +63,7 @@ final class Table extends PowerGridComponent
                 return $model->roles->pluck('name')->implode(', ');
             })
             ->add('semicolon');
-            // ->add('action', fn (User $model) => Blade::render('<flux:link href="' . route('incoming-letters.edit', $model->id) . '" wire:navigate>Edit</flux:link>'));
+        // ->add('action', fn (User $model) => Blade::render('<flux:link href="' . route('incoming-letters.edit', $model->id) . '" wire:navigate>Edit</flux:link>'));
     }
 
     public function columns(): array
@@ -100,18 +100,13 @@ final class Table extends PowerGridComponent
         $this->redirectRoute('users.edit', $rowId, navigate: true);
     }
 
-    #[\Livewire\Attributes\On('delete')]
     public function delete(User $user): void
     {
-
-        Gate::authorize('delete', $user);
-
         LivewireAlert::title('Are you sure you want to delete this user?')
             ->withConfirmButton('Yes, Delete')
             ->withCancelButton('No, Cancel')
             ->onConfirm('deleteData', ['user' => $user->id])
             ->show();
-
     }
 
     public function deleteData(User $user)
