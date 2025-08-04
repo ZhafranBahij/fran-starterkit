@@ -2,7 +2,6 @@
 
 namespace App\Events;
 
-use App\Models\IncomingLetter;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PresenceChannel;
@@ -20,9 +19,9 @@ class SummaryAi
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public function handle(IncomingLetter $incomingLetter)
+    public function handle($letter)
     {
-        $file_location = $this->findFileLocation($incomingLetter);
+        $file_location = $this->findFileLocation($letter);
 
         $summary = Prism::text()
             ->using(Provider::Gemini, env('GEMINI_API_MODEL'))
@@ -93,9 +92,9 @@ class SummaryAi
         ];
     }
 
-    private function findFileLocation(IncomingLetter $incomingLetter): string
+    private function findFileLocation($letter): string
     {
-        $media = $incomingLetter->getFirstMedia();
+        $media = $letter->getFirstMedia();
 
         return 'storage/' . strtolower(str_replace('App\\Models\\', '', $media->model_type)) . '/' . $media->file_name;
     }

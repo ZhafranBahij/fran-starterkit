@@ -31,6 +31,7 @@ return [
             'pencil',
             'trash',
             'sparkles',
+            'eye',
         ],
 
         // 'attributes' => ['class' => 'w-5 text-red-600'],

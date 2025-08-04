@@ -2,6 +2,7 @@
 
 namespace App\Livewire\OutgoingLetters;
 
+use App\Events\SummaryAi;
 use App\Models\OutgoingLetter;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,10 +18,10 @@ use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
 final class Table extends PowerGridComponent
 {
     public string $tableName = 'outgoing-letter-table-c0bit4-table';
-    
+
     public bool $deferLoading = true;
 
-    public string $sortField = 'id'; 
+    public string $sortField = 'id';
 
     public string $sortDirection = 'desc';
 
@@ -57,10 +58,10 @@ final class Table extends PowerGridComponent
     {
         return PowerGrid::fields()
             ->add('id')
-            ->add('created_at_formatted', fn (OutgoingLetter $model) => Carbon::parse($model->created_at)->format('d/m/Y H:i:s'))
-            ->add('file', fn (OutgoingLetter $model) => Blade::render('<a href="' . $model->getFirstMediaUrl() . '" target="blank">' . 'file' . '</a>') )
+            ->add('created_at_formatted', fn(OutgoingLetter $model) => Carbon::parse($model->created_at)->format('d/m/Y H:i:s'))
+            ->add('file', fn(OutgoingLetter $model) => Blade::render('<a href="' . $model->getFirstMediaUrl() . '" target="blank">' . 'file' . '</a>'))
             ->add('semicolon');
-            // ->add('action', fn (OutgoingLetter $model) => Blade::render('<flux:link href="' . route('outgoing-letters.edit', $model->id) . '" wire:navigate>Edit</flux:link>'));
+        // ->add('action', fn (OutgoingLetter $model) => Blade::render('<flux:link href="' . route('outgoing-letters.edit', $model->id) . '" wire:navigate>Edit</flux:link>'));
     }
 
     public function columns(): array
@@ -110,7 +111,6 @@ final class Table extends PowerGridComponent
             ->withCancelButton('No, Cancel')
             ->onConfirm('deleteData', ['outgoingLetter' => $outgoingLetter->id])
             ->show();
-
     }
 
     public function deleteData(OutgoingLetter $outgoingLetter)
@@ -118,6 +118,21 @@ final class Table extends PowerGridComponent
         $outgoingLetter->delete();
 
         session()->flash('message', 'Outgoing letter deleted successfully.');
+
+        $this->redirectRoute('outgoing-letters.index',  navigate: true);
+    }
+
+    #[\Livewire\Attributes\On('summary')]
+    public function summary(OutgoingLetter $outgoingLetter, SummaryAi $summary_ai): void
+    {
+        $data_summary = $summary_ai->handle($outgoingLetter);
+
+        $outgoingLetter->update([
+            ...$data_summary,
+            "updated_by_id" => auth()->id(),
+        ]);
+
+        session()->flash('message', 'Summary generated successfully.');
 
         $this->redirectRoute('outgoing-letters.index',  navigate: true);
     }
@@ -132,7 +147,7 @@ final class Table extends PowerGridComponent
                 ->class('text-sm text-yellow-400 hover:text-yellow-500 dark:text-yellow-400 dark:hover:text-yellow-300')
                 // ->class('px-4 py-2 text-sm font-medium text-white bg-yellow-500 border border-yellow-500 rounded-lg hover:bg-yellow-600 focus:ring-4 focus:ring-yellow-500 dark:bg-yellow-600 dark:border-yellow-600 dark:hover:bg-yellow-700 dark:focus:ring-yellow-800')
                 // ->dispatch('edit', ['rowId' => $row->id])
-                ->route('outgoing-letters.edit',['outgoing_letter' => $row->id])
+                ->route('outgoing-letters.edit', ['outgoing_letter' => $row->id])
                 ->navigate(),
 
             Button::add('delete')
@@ -143,6 +158,14 @@ final class Table extends PowerGridComponent
                 ->class('text-sm text-red-400 hover:text-red-500 dark:text-red-400 dark:hover:text-red-300')
                 // ->class('px-4 py-2 text-sm font-medium text-white bg-red-500 border border-red-500 rounded-lg hover:bg-red-600 focus:ring-4 focus:ring-red-500 dark:bg-red-600 dark:border-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800')
                 ->dispatch('delete', ['outgoingLetter' => $row->id]),
+
+            Button::add('summary')
+                ->icon('outline-sparkles')
+                ->tag()
+                // ->slot('Summary')
+                ->id()
+                ->class('text-sm text-green-400 hover:text-green-500 dark:text-green-400 dark:hover:text-green-300')
+                ->dispatch('summary', ['outgoingLetter' => $row->id]),
         ];
     }
 

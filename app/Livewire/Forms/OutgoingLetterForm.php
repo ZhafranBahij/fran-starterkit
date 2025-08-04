@@ -24,6 +24,7 @@ class OutgoingLetterForm extends Form
     public $destination;
     public $classification;
     public $comment;
+    public $summary;
     public $created_by_id;
     public $updated_by_id;
 
@@ -44,6 +45,7 @@ class OutgoingLetterForm extends Form
         $this->destination = $outgoingLetter->destination;
         $this->classification = $outgoingLetter->classification;
         $this->comment = $outgoingLetter->comment;
+        $this->summary = $outgoingLetter->summary;
         $this->created_by_id = $outgoingLetter->created_by_id;
         $this->updated_by_id = $outgoingLetter->updated_by_id;
     }
@@ -65,6 +67,7 @@ class OutgoingLetterForm extends Form
             'destination' => 'nullable|string|max:255',
             'classification' => 'nullable|string|max:255',
             'comment' => 'nullable|string|max:255',
+            'summary' => 'nullable|string',
             'created_by_id' => 'nullable|exists:users,id',
             'updated_by_id' => 'nullable|exists:users,id',
         ];
