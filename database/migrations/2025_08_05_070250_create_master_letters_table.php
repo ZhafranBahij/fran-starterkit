@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('incoming_letters', function (Blueprint $table) {
+        Schema::create('master_letters', function (Blueprint $table) {
             $table->id();
             $table->string('letter_number')->nullable();
             $table->string('subject')->nullable();
@@ -26,6 +26,7 @@ return new class extends Migration
             $table->string('destination')->nullable();
             $table->string('classification')->nullable();
             $table->string('comment')->nullable();
+            $table->string('type')->nullable();
             $table->string('file')->nullable();
             $table->string('status')->default('new')->nullable();
             $table->foreignId('created_by_id')->constrained('users')->nullable();
@@ -39,6 +40,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('incoming_letters');
+        Schema::dropIfExists('master_letters');
     }
 };

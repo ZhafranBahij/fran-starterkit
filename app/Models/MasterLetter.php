@@ -7,10 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
-class IncomingLetter extends Model implements HasMedia
+class MasterLetter extends Model implements HasMedia
 {
-    /** @use HasFactory<\Database\Factories\IncomingLetterFactory> */
-    use HasFactory;
-
     use InteractsWithMedia;
+    /** @use HasFactory<\Database\Factories\MasterLetterFactory> */
+    use HasFactory;
 }

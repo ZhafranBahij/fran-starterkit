@@ -1,7 +1,7 @@
 <form action="" wire:submit="submit" class="space-y-6" enctype="multipart/form-data">
     <flux:fieldset>
 
-        <flux:legend>{{ $form_type }} Outgoing Letter</flux:legend>
+        <flux:legend>{{ $form_type }} Master Letter</flux:legend>
 
         <div class="space-y-6">
             <x-filepond::upload wire:model="form.file" />
@@ -35,6 +35,8 @@
                 <flux:input wire:model="form.destination" label="Destination" placeholder="Destination"
                     class="max-w-sm" />
 
+                <flux:input wire:model="form.type" label="Type" placeholder="Type" class="max-w-sm" />
+
             </div>
 
             <div class="grid gap-x-4 gap-y-6">
@@ -49,7 +51,7 @@
 
         <div class="flex items-center
                     justify-center mt-4 gap-x-4">
-            <flux:link href="{{ route('incoming-letters.index') }}" wire:navigate>Back</flux:link>
+            <flux:link href="{{ route('master-letters.index') }}" wire:navigate>Back</flux:link>
             <flux:button type="submit" class="bg-blue-500 text-white hover:bg-blue-600">Submit</flux:button>
         </div>
 

@@ -6,9 +6,9 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\OutgoingLetter>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\MasterLetter>
  */
-class OutgoingLetterFactory extends Factory
+class MasterLetterFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -19,6 +19,7 @@ class OutgoingLetterFactory extends Factory
     {
         return [
             'letter_number' => strtoupper(Str::random(10)),
+            'type' => fake()->randomElement(['incoming', 'outgoing']),
             'subject' => fake()->sentence(),
             'origin' => fake()->company(),
             'received_date' => fake()->date(),

@@ -2,19 +2,19 @@
 
 namespace Database\Seeders;
 
-use App\Models\OutgoingLetter;
+use App\Models\MasterLetter;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-class OutgoingLetterSeeder extends Seeder
+class MasterLetterSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        OutgoingLetter::factory()
-            ->count(10)
+        MasterLetter::factory()
+            ->count(36)
             ->create([
                 'created_at' => now(),
             ]);

@@ -2,14 +2,15 @@
 
 namespace App\Livewire\Forms;
 
-use App\Models\OutgoingLetter;
+use App\Models\MasterLetter;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Validate;
 use Livewire\Form;
 
-class OutgoingLetterForm extends Form
+class MasterLetterForm extends Form
 {
-    public OutgoingLetter $outgoingLetter;
+
+    public MasterLetter $masterLetter;
     public $letter_number;
     public $subject;
     public $origin;
@@ -25,29 +26,31 @@ class OutgoingLetterForm extends Form
     public $classification;
     public $comment;
     public $summary;
+    public $type;
     public $created_by_id;
     public $updated_by_id;
 
-    public function setData(OutgoingLetter $outgoingLetter)
+    public function setData(MasterLetter $masterLetter)
     {
-        $this->outgoingLetter = $outgoingLetter;
-        $this->letter_number = $outgoingLetter->letter_number;
-        $this->subject = $outgoingLetter->subject;
-        $this->origin = $outgoingLetter->origin;
-        $this->received_date = $outgoingLetter->received_date;
-        $this->letter_date = $outgoingLetter->letter_date;
-        $this->file = $outgoingLetter->getFirstMediaUrl();
-        $this->status = $outgoingLetter->status;
-        $this->company_name = $outgoingLetter->company_name;
-        $this->company_address = $outgoingLetter->company_address;
-        $this->sender_name = $outgoingLetter->sender_name;
-        $this->sender_position = $outgoingLetter->sender_position;
-        $this->destination = $outgoingLetter->destination;
-        $this->classification = $outgoingLetter->classification;
-        $this->comment = $outgoingLetter->comment;
-        $this->summary = $outgoingLetter->summary;
-        $this->created_by_id = $outgoingLetter->created_by_id;
-        $this->updated_by_id = $outgoingLetter->updated_by_id;
+        $this->masterLetter = $masterLetter;
+        $this->letter_number = $masterLetter->letter_number;
+        $this->subject = $masterLetter->subject;
+        $this->origin = $masterLetter->origin;
+        $this->received_date = $masterLetter->received_date;
+        $this->letter_date = $masterLetter->letter_date;
+        $this->file = $masterLetter->getFirstMediaUrl();
+        $this->status = $masterLetter->status;
+        $this->company_name = $masterLetter->company_name;
+        $this->company_address = $masterLetter->company_address;
+        $this->sender_name = $masterLetter->sender_name;
+        $this->sender_position = $masterLetter->sender_position;
+        $this->destination = $masterLetter->destination;
+        $this->classification = $masterLetter->classification;
+        $this->comment = $masterLetter->comment;
+        $this->summary = $masterLetter->summary;
+        $this->type = $masterLetter->type;
+        $this->created_by_id = $masterLetter->created_by_id;
+        $this->updated_by_id = $masterLetter->updated_by_id;
     }
 
     public function rules()
@@ -68,6 +71,7 @@ class OutgoingLetterForm extends Form
             'classification' => 'nullable|string|max:255',
             'comment' => 'nullable|string|max:255',
             'summary' => 'nullable|string',
+            'type' => 'nullable|string|max:50',
             'created_by_id' => 'nullable|exists:users,id',
             'updated_by_id' => 'nullable|exists:users,id',
         ];
@@ -81,7 +85,7 @@ class OutgoingLetterForm extends Form
         $validatedData['updated_by_id'] = auth()->id();
 
         DB::transaction(function () use ($validatedData) {
-            $data = OutgoingLetter::create($validatedData);
+            $data = MasterLetter::create($validatedData);
 
             if ($this->file) {
                 $data
@@ -90,14 +94,12 @@ class OutgoingLetterForm extends Form
                     ->toMediaCollection();
             }
         });
-
-        session()->flash('message', 'Incoming letter created successfully.');
     }
 
     public function update()
     {
         // If the file is not changed
-        if ($this->file == $this->outgoingLetter->getFirstMediaUrl()) {
+        if ($this->file == $this->masterLetter->getFirstMediaUrl()) {
             $this->file = null;
         }
 
@@ -107,17 +109,15 @@ class OutgoingLetterForm extends Form
         $validatedData['updated_by_id'] = auth()->id();
 
         DB::transaction(function () use ($validatedData) {
-            $this->outgoingLetter->update($validatedData);
+            $this->masterLetter->update($validatedData);
 
             if ($this->file) {
-                $this->outgoingLetter->clearMediaCollection();
-                $this->outgoingLetter
+                $this->masterLetter->clearMediaCollection();
+                $this->masterLetter
                     ->addMedia($this->file->getRealPath())
                     ->usingFileName($this->file->getClientOriginalName())
                     ->toMediaCollection();
             }
         });
-
-        session()->flash('message', 'Incoming letter updated successfully.');
     }
 }

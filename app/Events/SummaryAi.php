@@ -2,6 +2,7 @@
 
 namespace App\Events;
 
+use App\Models\MasterLetter;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PresenceChannel;
@@ -19,7 +20,7 @@ class SummaryAi
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public function handle($letter)
+    public function handle(MasterLetter $letter)
     {
         $file_location = $this->findFileLocation($letter);
 
@@ -92,7 +93,7 @@ class SummaryAi
         ];
     }
 
-    private function findFileLocation($letter): string
+    private function findFileLocation(MasterLetter $letter): string
     {
         $media = $letter->getFirstMedia();
 
