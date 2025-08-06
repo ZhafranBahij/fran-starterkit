@@ -93,12 +93,12 @@ final class Table extends PowerGridComponent
         ];
     }
 
-    // public function filters(): array
-    // {
-    //     return [
-    //         Filter::datetimepicker('created_at'),
-    //     ];
-    // }
+    public function filters(): array
+    {
+        return [
+            Filter::inputText('type'),
+        ];
+    }
 
     #[\Livewire\Attributes\On('edit')]
     public function edit($rowId): void
