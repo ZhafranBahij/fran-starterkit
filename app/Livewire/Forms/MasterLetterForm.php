@@ -26,7 +26,7 @@ class MasterLetterForm extends Form
     public $classification;
     public $comment;
     public $summary;
-    public $type;
+    public $type = 'incoming';
     public $created_by_id;
     public $updated_by_id;
 
@@ -71,7 +71,7 @@ class MasterLetterForm extends Form
             'classification' => 'nullable|string|max:255',
             'comment' => 'nullable|string|max:255',
             'summary' => 'nullable|string',
-            'type' => 'nullable|string|max:50',
+            'type' => 'required|string|max:50',
             'created_by_id' => 'nullable|exists:users,id',
             'updated_by_id' => 'nullable|exists:users,id',
         ];
@@ -79,8 +79,11 @@ class MasterLetterForm extends Form
 
     public function save()
     {
+
         $validatedData = $this->validate();
+
         unset($validatedData['file']);
+
         $validatedData['created_by_id'] = auth()->id();
         $validatedData['updated_by_id'] = auth()->id();
 

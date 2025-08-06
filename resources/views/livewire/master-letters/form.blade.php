@@ -7,9 +7,16 @@
             <x-filepond::upload wire:model="form.file" />
             <flux:error name="form.file" />
 
+            <flux:select wire:model="form.type" label="Letter Type" placeholder="Choose letter type...">
+                <flux:select.option>incoming</flux:select.option>
+                <flux:select.option>outgoing</flux:select.option>
+            </flux:select>
+
+
             <div class="grid grid-cols-2 gap-x-4 gap-y-6">
 
-                <flux:input wire:model="form.letter_number" label="Letter Number" placeholder="12345" class="max-w-sm" />
+                <flux:input wire:model="form.letter_number" label="Letter Number" placeholder="12345"
+                    class="max-w-sm" />
 
                 <flux:input wire:model="form.subject" label="Subject" placeholder="Subject of the letter"
                     class="max-w-sm" />
