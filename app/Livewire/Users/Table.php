@@ -59,6 +59,14 @@ final class Table extends PowerGridComponent
     {
         return PowerGrid::fields()
             ->add('id')
+            ->add('photo', function (User $model) {
+                $url = $model->getFirstMediaUrl('profile');
+                if ($url) {
+                    return Blade::render('<img src="' . $url . '" class="h-10 w-10 rounded-full object-cover" alt="' . $model->name . '" />');
+                }
+
+                return Blade::render('<div class="h-10 w-10 rounded-full bg-zinc-200 dark:bg-zinc-700 flex items-center justify-center text-xs font-medium text-zinc-700 dark:text-white">' . $model->initials() . '</div>');
+            })
             ->add('roles', function (User $model) {
                 return $model->roles->pluck('name')->implode(', ');
             })
@@ -71,6 +79,7 @@ final class Table extends PowerGridComponent
         return [
             Column::make('Id', 'id')
                 ->sortable(),
+            Column::make('Photo', 'photo'),
             Column::action('Action'),
             Column::make('Roles', 'roles')
                 ->searchable()
