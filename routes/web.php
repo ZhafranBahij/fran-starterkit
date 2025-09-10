@@ -29,10 +29,6 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('permissions', PermissionController::class)->names('permissions');
     Route::resource('roles', RoleController::class)->names('roles');
     Route::resource('users', UserController::class)->names('users');
-
-    // Route::resource('incoming-letters', IncomingLetterController::class)->names('incoming-letters');
-    // Route::resource('outgoing-letters', OutgoingLetterController::class)->names('outgoing-letters');
-    Route::resource('master-letters', MasterLetterController::class)->names('master-letters');
 });
 
 require __DIR__ . '/auth.php';

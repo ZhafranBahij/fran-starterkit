@@ -17,9 +17,6 @@ class DatabaseSeeder extends Seeder
             PermissionSeeder::class,
             RoleSeeder::class,
             UserSeeder::class,
-            // IncomingLetterSeeder::class,
-            // OutgoingLetterSeeder::class,
-            MasterLetterSeeder::class,
         ]);
     }
 }

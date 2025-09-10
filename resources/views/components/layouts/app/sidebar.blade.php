@@ -24,9 +24,6 @@
                     wire:navigate>{{ __('Role') }}</flux:navlist.item>
                 <flux:navlist.item icon="home" :href="route('users.index')" :current="request()->routeIs('users.*')"
                     wire:navigate>{{ __('User') }}</flux:navlist.item>
-                <flux:navlist.item icon="home" :href="route('master-letters.index')"
-                    :current="request()->routeIs('master-letters.*')" wire:navigate>{{ __('Master Letter') }}
-                </flux:navlist.item>
             </flux:navlist.group>
         </flux:navlist>
 

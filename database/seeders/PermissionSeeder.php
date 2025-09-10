@@ -13,29 +13,19 @@ class PermissionSeeder extends Seeder
      */
     public function run(): void
     {
-        Permission::create(['name' => 'view users']);
-        Permission::create(['name' => 'create users']);
-        Permission::create(['name' => 'edit users']);
-        Permission::create(['name' => 'delete users']);
+        Permission::firstOrCreate(['name' => 'view users']);
+        Permission::firstOrCreate(['name' => 'create users']);
+        Permission::firstOrCreate(['name' => 'edit users']);
+        Permission::firstOrCreate(['name' => 'delete users']);
 
-        Permission::create(['name' => 'view incoming letters']);
-        Permission::create(['name' => 'create incoming letters']);
-        Permission::create(['name' => 'edit incoming letters']);
-        Permission::create(['name' => 'delete incoming letters']);
+        Permission::firstOrCreate(['name' => 'view roles']);
+        Permission::firstOrCreate(['name' => 'create roles']);
+        Permission::firstOrCreate(['name' => 'edit roles']);
+        Permission::firstOrCreate(['name' => 'delete roles']);
 
-        Permission::create(['name' => 'view outgoing letters']);
-        Permission::create(['name' => 'create outgoing letters']);
-        Permission::create(['name' => 'edit outgoing letters']);
-        Permission::create(['name' => 'delete outgoing letters']);
-
-        Permission::create(['name' => 'view roles']);
-        Permission::create(['name' => 'create roles']);
-        Permission::create(['name' => 'edit roles']);
-        Permission::create(['name' => 'delete roles']);
-
-        Permission::create(['name' => 'view permissions']);
-        Permission::create(['name' => 'create permissions']);
-        Permission::create(['name' => 'edit permissions']);
-        Permission::create(['name' => 'delete permissions']);
+        Permission::firstOrCreate(['name' => 'view permissions']);
+        Permission::firstOrCreate(['name' => 'create permissions']);
+        Permission::firstOrCreate(['name' => 'edit permissions']);
+        Permission::firstOrCreate(['name' => 'delete permissions']);
     }
 }
