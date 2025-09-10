@@ -17,12 +17,12 @@
             <flux:navlist.group :heading="__('Platform')" class="grid">
                 <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
                     wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
-                <flux:navlist.item icon="home" :href="route('permissions.index')"
+                <flux:navlist.item icon="key" :href="route('permissions.index')"
                     :current="request()->routeIs('permissions.*')" wire:navigate>{{ __('Permission') }}
                 </flux:navlist.item>
-                <flux:navlist.item icon="home" :href="route('roles.index')" :current="request()->routeIs('roles.*')"
-                    wire:navigate>{{ __('Role') }}</flux:navlist.item>
-                <flux:navlist.item icon="home" :href="route('users.index')" :current="request()->routeIs('users.*')"
+                <flux:navlist.item icon="user-group" :href="route('roles.index')"
+                    :current="request()->routeIs('roles.*')" wire:navigate>{{ __('Role') }}</flux:navlist.item>
+                <flux:navlist.item icon="user" :href="route('users.index')" :current="request()->routeIs('users.*')"
                     wire:navigate>{{ __('User') }}</flux:navlist.item>
             </flux:navlist.group>
         </flux:navlist>
